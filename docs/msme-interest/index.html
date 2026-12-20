@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSME Delayed Payment Interest Calculator 2026 + demand letter</title>
+<meta name="description" content="Calculate interest under section 16 of the MSMED Act (3× RBI bank rate, monthly compounding) for late invoices and create a demand letter.">
+<link rel="canonical" href="https://yashuranparia.github.io/kaamtools/msme-interest/">
+<meta property="og:title" content="MSME Delayed Payment Interest Calculator 2026 + demand letter">
+<meta property="og:description" content="Calculate interest under section 16 of the MSMED Act (3× RBI bank rate, monthly compounding) for late invoices and create a demand letter.">
+<meta property="og:url" content="https://yashuranparia.github.io/kaamtools/msme-interest/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b52'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who can claim this interest?","acceptedAnswer":{"@type":"Answer","text":"Micro and small enterprises with Udyam registration, for goods or services supplied to a buyer. Medium enterprises are not covered. Government guidance also excludes wholesale and retail traders from the delayed-payment provisions."}},{"@type":"Question","name":"What if our agreement allows 90 days?","acceptedAnswer":{"@type":"Answer","text":"The Act caps the agreed period at 45 days from acceptance. With no written agreement the period is 15 days."}},{"@type":"Question","name":"Where do I file a claim?","acceptedAnswer":{"@type":"Answer","text":"The MSME SAMADHAAN portal directs new delayed-payment applications to odr.msme.gov.in."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../">KaamTools</a><a href="../photo-resizer/">Photo resizer</a><a href="../msme-interest/">MSME interest</a><a href="../export-invoice/">Export invoice</a><a href="../payout-calculator/">Payout cost</a></header>
+<main>
+<h1>MSME delayed payment interest calculator</h1>
+<p class="lead">Section 16 of the MSMED Act: compound interest, monthly rests, three times the RBI bank rate. Currently <strong>18.75% a year</strong> (bank rate 6.25% since 4 December 2026).</p>
+<section class="card noprint"><h2>Your details (used in the letter)</h2><div class="grid">
+<label>Your business name<input id="supplier" ></label>
+<label>Udyam registration number<input id="udyam" placeholder="UDYAM-XX-00-0000000"></label>
+<label>Buyer name<input id="buyer" ></label>
+<label>Buyer address<textarea id="buyerAddress" rows="2"></textarea></label>
+<label>Calculate interest up to<input id="asOf" type="date"></label>
+</div></section>
+<div id="invoices" class="noprint"></div>
+<div class="row noprint"><button type="button" class="ghost" id="add">Add another invoice</button><button type="button" id="calc">Calculate</button></div>
+<p class="error" id="error" role="alert"></p>
+<div id="output" hidden>
+<section class="card noprint"><h2>Amount due</h2><div class="big" id="total"></div><p class="mute" id="split"></p>
+<div class="scroll"><table><thead><tr><th>Invoice</th><th>Due date</th><th class="num">Days late</th><th class="num">Principal</th><th class="num">Interest</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="card noprint"><h2>Demand letter (edit as needed)</h2><textarea id="letter" rows="22"></textarea>
+<div class="row"><button type="button" id="copy">Copy letter</button><button type="button" class="ghost" id="print">Print / save as PDF</button></div></section>
+<div class="paper pre" id="letterPrint"></div>
+</div>
+<style>@media screen{#letterPrint{display:none}}</style>
+<section class="card noprint"><h2>How this is calculated</h2>
+<p>Interest starts the day after the due date. It accrues daily (365-day year) at three times the bank rate in force that day and is added to the balance once a month. Part payments reduce principal, and interest stops being added once the principal is fully paid. Courts and Facilitation Councils may compute details differently, so treat the figure as an estimate.</p>
+<p class="note">Rates last checked <span id="checked"></span>. Source for the current rate: <a href="https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13777&amp;Mode=0" target="_blank" rel="noopener">RBI notification, 4 December 2026</a>. Earlier changes come from secondary sources.</p>
+<div class="scroll"><table><thead><tr><th>Effective from</th><th class="num">Bank rate</th><th class="num">Interest (3×)</th></tr></thead><tbody id="rates"></tbody></table></div></section>
+<div id="support" data-tool="msme-interest"></div>
+<section class="card noprint"><h2>Questions</h2><h3>Who can claim this interest?</h3><p>Micro and small enterprises with Udyam registration, for goods or services supplied to a buyer. Medium enterprises are not covered. Government guidance also excludes wholesale and retail traders from the delayed-payment provisions.</p><h3>What if our agreement allows 90 days?</h3><p>The Act caps the agreed period at 45 days from acceptance. With no written agreement the period is 15 days.</p><h3>Where do I file a claim?</h3><p>The MSME SAMADHAAN portal directs new delayed-payment applications to odr.msme.gov.in.</p></section>
+</main>
+<footer>Free tools that run in your browser. Nothing you type or upload is sent to a server. Not legal, tax or financial advice. <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

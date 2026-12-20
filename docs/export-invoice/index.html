@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Invoice Generator for Indian Freelancers (GST, LUT) — free PDF</title>
+<meta name="description" content="Create an export-of-services invoice with LUT or IGST wording, SAC code and foreign currency. Save as PDF. No sign-up.">
+<link rel="canonical" href="https://yashuranparia.github.io/kaamtools/export-invoice/">
+<meta property="og:title" content="Export Invoice Generator for Indian Freelancers (GST, LUT) — free PDF">
+<meta property="og:description" content="Create an export-of-services invoice with LUT or IGST wording, SAC code and foreign currency. Save as PDF. No sign-up.">
+<meta property="og:url" content="https://yashuranparia.github.io/kaamtools/export-invoice/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b52'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a LUT?","acceptedAnswer":{"@type":"Answer","text":"A GST-registered exporter can supply without paying IGST after filing a Letter of Undertaking (form RFD-11) for the financial year. Without it, IGST is paid and may be claimed as a refund."}},{"@type":"Question","name":"I am not registered for GST.","acceptedAnswer":{"@type":"Answer","text":"Choose “Not GST registered” to make a plain invoice without GST wording. Check whether your turnover or activity requires registration."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../">KaamTools</a><a href="../photo-resizer/">Photo resizer</a><a href="../msme-interest/">MSME interest</a><a href="../export-invoice/">Export invoice</a><a href="../payout-calculator/">Payout cost</a></header>
+<main>
+<h1 class="noprint">Export invoice generator</h1>
+<p class="lead noprint">For freelancers and small studios billing clients outside India. Your business details are remembered on this device only.</p>
+<form id="form" class="noprint" onsubmit="return false">
+<section class="card"><h2>You</h2><div class="grid">
+<label>Your name / business<input id="supplier" ></label>
+<label>Your address<textarea id="supplierAddress" rows="2"></textarea></label>
+<label>GST status<select id="mode"><option value="lut">Registered, export under LUT</option><option value="igst">Registered, paying IGST</option><option value="unregistered">Not GST registered</option></select></label>
+<label>GSTIN<input id="gstin" ></label>
+<label>PAN (optional)<input id="pan" ></label>
+<div id="lutRow"><label>LUT ARN<input id="lut" ></label></div>
+<div id="igstRow"><label>IGST rate %<input id="igstRate" type="number" value="18"></label></div>
+<label>Bank / payment details<textarea id="bank" rows="3" placeholder="Account name, number, IFSC, SWIFT"></textarea></label>
+</div><div class="row"><button type="button" class="ghost" id="forget">Forget my saved details</button></div></section>
+<section class="card"><h2>Client &amp; invoice</h2><div class="grid">
+<label>Client name<input id="client" ></label>
+<label>Client address<textarea id="clientAddress" rows="2"></textarea></label>
+<label>Client country<input id="country" ></label>
+<label>Invoice number<input id="invoiceNo" maxlength="16" placeholder="2026-27/001"></label>
+<label>Invoice date<input id="date" type="date"></label>
+<label>Due date (optional)<input id="dueDate" type="date"></label>
+<label>Currency<select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>CAD</option><option>SGD</option><option>AED</option><option>INR</option></select></label>
+<label>Exchange rate to ₹ (optional)<input id="fx" type="number" step="any"></label>
+</div></section>
+<section class="card"><h2>Line items</h2><div id="items"></div><div class="row"><button type="button" class="ghost" id="addItem">Add line</button></div></section>
+</form>
+<p class="note noprint" id="warnings" hidden></p>
+<div class="paper" id="paper"></div>
+<div class="row noprint"><button type="button" id="print">Print / save as PDF</button><a href="../payout-calculator/">Check what the payment will cost you →</a></div>
+<div id="support" data-tool="export-invoice"></div>
+<section class="card noprint"><h2>Questions</h2><h3>Do I need a LUT?</h3><p>A GST-registered exporter can supply without paying IGST after filing a Letter of Undertaking (form RFD-11) for the financial year. Without it, IGST is paid and may be claimed as a refund.</p><h3>I am not registered for GST.</h3><p>Choose “Not GST registered” to make a plain invoice without GST wording. Check whether your turnover or activity requires registration.</p></section>
+</main>
+<footer>Free tools that run in your browser. Nothing you type or upload is sent to a server. Not legal, tax or financial advice. <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
