@@ -62,10 +62,8 @@ $('#copy').addEventListener('click', async () => {
   $('#copy').textContent = 'Copied';
   setTimeout(() => { $('#copy').textContent = 'Copy letter'; }, 1500);
 });
-$('#print').addEventListener('click', () => {
-  $('#letterPrint').textContent = $('#letter').value;
-  window.print();
-});
+window.addEventListener('beforeprint', () => { $('#letterPrint').textContent = $('#letter').value; });
+$('#print').addEventListener('click', () => window.print());
 $('#rates').replaceChildren(...[...BANK_RATES].reverse().map(([from, rate]) => el('tr', {},
   el('td', {}, from), el('td', { class: 'num' }, `${rate.toFixed(2)}%`), el('td', { class: 'num' }, `${(rate * 3).toFixed(2)}%`))));
 $('#checked').textContent = RATES_CHECKED;

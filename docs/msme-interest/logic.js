@@ -133,7 +133,12 @@ export function parsePayments(text) {
 export const inr = (n) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function demandLetter({ supplier, udyam, buyer, buyerAddress, result, asOf }) {
-  const lines = result.rows.map((r, i) =>
+  // Only overdue invoices belong in a demand: late ones still unpaid, or paid late with interest due.
+  const rows = result.rows.filter((r) => r.interest > 0);
+  if (!rows.length) return 'No invoice is overdue on this date, so there is nothing to demand yet.';
+  const sum = (k) => round2(rows.reduce((s, r) => s + r[k], 0));
+  const due = { outstanding: sum('outstanding'), interest: sum('interest'), total: sum('total') };
+  const lines = rows.map((r, i) =>
     `${i + 1}. Invoice ${r.number || '(no number)'} — accepted ${r.acceptedOn}, due ${r.dueDate}. Unpaid principal ${inr(r.outstanding)}, interest ${inr(r.interest)}.`);
   return `Date: ${asOf}
 
@@ -151,9 +156,9 @@ The following remains payable to us:
 
 ${lines.join('\n')}
 
-Total principal outstanding: ${inr(result.outstanding)}
-Interest up to ${asOf}: ${inr(result.interest)}
-Total payable: ${inr(result.total)}
+Total principal outstanding: ${inr(due.outstanding)}
+Interest up to ${asOf}: ${inr(due.interest)}
+Total payable: ${inr(due.total)}
 
 Section 15 of the Micro, Small and Medium Enterprises Development Act, 2006 requires payment by the agreed date, which cannot be more than 45 days from acceptance, or within 15 days where there is no written agreement. Section 16 makes a buyer who delays liable to pay compound interest with monthly rests at three times the bank rate notified by the Reserve Bank of India. This applies notwithstanding anything in any agreement. Under section 23, such interest is not allowed as a deduction in computing the buyer's income.
 

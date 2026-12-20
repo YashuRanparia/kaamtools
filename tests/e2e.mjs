@@ -142,6 +142,11 @@ try {
   assert.match(await js('document.querySelector("#letter").value'), /INV-7/);
   await noOverflow('msme result');
   await shot('msme');
+  await send('Emulation.setEmulatedMedia', { media: 'print' });
+  await js('window.dispatchEvent(new Event("beforeprint"))');
+  assert.match(await js('document.body.innerText'), /Subject: Demand for delayed payment/);
+  assert.doesNotMatch(await js('document.body.innerText'), /How this is calculated|Questions/);
+  await send('Emulation.setEmulatedMedia', { media: '' });
 
   // Invoice
   await open('/export-invoice/');

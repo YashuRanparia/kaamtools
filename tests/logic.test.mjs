@@ -136,6 +136,16 @@ test('letter carries totals', () => {
   assert.match(text, /Invoice A2/);
 });
 
+test('letter leaves out invoices that are not overdue', () => {
+  const result = computeAll([inv({ number: 'OLD' }), inv({ number: 'NEW', acceptedOn: '2026-03-10' })], '2026-03-16');
+  const text = demandLetter({ result, asOf: '2026-03-16' });
+  assert.match(text, /Invoice OLD/);
+  assert.doesNotMatch(text, /Invoice NEW/);
+  assert.match(text, /Total principal outstanding: ₹1,00,000\.00/);
+  const none = computeAll([inv({ acceptedOn: '2026-03-10' })], '2026-03-16');
+  assert.match(demandLetter({ result: none, asOf: '2026-03-16' }), /nothing to demand/);
+});
+
 // --- invoice & payout
 test('invoice totals by GST mode', () => {
   const items = [{ qty: '2', rate: '150.555' }, { qty: '1', rate: '10' }];
