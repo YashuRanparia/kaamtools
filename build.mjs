@@ -1,6 +1,6 @@
 // Generates the static HTML pages (shared header/footer, SEO tags, sitemap).
 // Run `node build.mjs` after editing page content here. The output in docs/ is committed.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const SITE = process.env.SITE_URL || 'https://yashuranparia.github.io/kaamtools';
@@ -32,7 +32,7 @@ function page({ path, title, description, body, script, depth, preset, tool, faq
 ${ld}</head>
 <body${preset ? ` data-preset="${preset}"` : ''}>
 <div class="wrap">
-<header class="top"><a class="logo" href="${up}">KaamTools</a><a href="${up}photo-resizer/">Photo resizer</a><a href="${up}msme-interest/">MSME interest</a><a href="${up}export-invoice/">Export invoice</a><a href="${up}payout-calculator/">Payout cost</a></header>
+<header class="top"><a class="logo" href="${up}">KaamTools</a><a href="${up}">All tools</a><a href="${up}about.html">About</a></header>
 <main>
 ${body}
 ${tool ? `<div id="support" data-tool="${tool}"></div>` : ''}
@@ -83,20 +83,7 @@ const resizerFaq = [
 
 const pages = [
   {
-    path: 'index.html', depth: 0,
-    title: 'KaamTools — free tools for exam forms, small businesses and freelancers in India',
-    description: 'Resize exam photos and signatures, calculate MSME late-payment interest, make export invoices and compare payout costs. Free, private, no sign-up.',
-    body: `<h1>Small tools that get paperwork done</h1>
-<p class="lead">Free, no sign-up, and everything stays on your device.</p>
-<div class="grid tools">
-<a class="card" href="./photo-resizer/"><h2>Exam photo &amp; signature resizer</h2><p class="mute">Exact pixels and KB for IBPS and any other form.</p></a>
-<a class="card" href="./msme-interest/"><h2>MSME late payment interest</h2><p class="mute">What a late buyer owes you, plus a ready demand letter.</p></a>
-<a class="card" href="./export-invoice/"><h2>Export invoice generator</h2><p class="mute">For freelancers billing foreign clients, with LUT wording.</p></a>
-<a class="card" href="./payout-calculator/"><h2>Foreign payment cost</h2><p class="mute">Compare what really reaches your bank.</p></a>
-</div>`,
-  },
-  {
-    path: 'photo-resizer/index.html', depth: 1, tool: 'photo-resizer', script: './app.js', faq: resizerFaq,
+    path: 'photo-resizer/index.html', depth: 1, card: ['Exams & forms', 'Exam photo & signature resizer', 'Exact pixels and KB for IBPS and any other form.'], tool: 'photo-resizer', script: './app.js', faq: resizerFaq,
     title: 'Exam Photo and Signature Resizer — exact pixels and KB, free',
     description: 'Resize a photo or signature to the exact width, height and KB range an exam or government form asks for. Runs in your browser.',
     body: resizer('Exam photo &amp; signature resizer', 'Crop, resize and compress to the exact pixels and file size a form asks for.'),
@@ -114,7 +101,7 @@ const pages = [
     body: resizer('Resize signature to under 20 KB', 'Photograph your signature on white paper, crop it here and download a 10–20 KB JPG.'),
   },
   {
-    path: 'msme-interest/index.html', depth: 1, tool: 'msme-interest', script: './app.js',
+    path: 'msme-interest/index.html', depth: 1, card: ['Business & freelancing', 'MSME late payment interest', 'What a late buyer owes you, plus a ready demand letter.'], tool: 'msme-interest', script: './app.js',
     title: 'MSME Delayed Payment Interest Calculator 2026 + demand letter',
     description: 'Calculate interest under section 16 of the MSMED Act (3× RBI bank rate, monthly compounding) for late invoices and create a demand letter.',
     faq: [
@@ -148,7 +135,7 @@ ${field('asOf', 'Calculate interest up to', 'type="date"')}
 <div class="scroll"><table><thead><tr><th>Effective from</th><th class="num">Bank rate</th><th class="num">Interest (3×)</th></tr></thead><tbody id="rates"></tbody></table></div></section>`,
   },
   {
-    path: 'export-invoice/index.html', depth: 1, tool: 'export-invoice', script: './app.js',
+    path: 'export-invoice/index.html', depth: 1, card: ['Business & freelancing', 'Export invoice generator', 'For freelancers billing foreign clients, with LUT wording.'], tool: 'export-invoice', script: './app.js',
     title: 'Export Invoice Generator for Indian Freelancers (GST, LUT) — free PDF',
     description: 'Create an export-of-services invoice with LUT or IGST wording, SAC code and foreign currency. Save as PDF. No sign-up.',
     faq: [
@@ -185,7 +172,7 @@ ${field('fx', 'Exchange rate to ₹ (optional)', 'type="number" step="any"')}
 <div class="row noprint"><button type="button" id="print">Print / save as PDF</button><a href="../payout-calculator/">Check what the payment will cost you →</a></div>`,
   },
   {
-    path: 'payout-calculator/index.html', depth: 1, tool: 'export-invoice', script: './app.js',
+    path: 'payout-calculator/index.html', depth: 1, card: ['Business & freelancing', 'Foreign payment cost', 'Compare what really reaches your bank.'], tool: 'export-invoice', script: './app.js',
     title: 'Foreign Payment Fee Calculator — how much INR actually reaches you',
     description: 'Compare banks and payment platforms: fees, GST and exchange-rate markup, and the rupees you finally receive.',
     faq: [
@@ -210,6 +197,25 @@ ${field('mid', 'Mid-market rate today (₹ per unit)', 'type="number" step="any"
 <p>There are no analytics or advertising cookies on the site today. Our host, GitHub Pages, may log visitor IP addresses for security. If ads or analytics are added, this page will say so first.</p></section>`,
   },
 ];
+
+for (const f of readdirSync(new URL('./pages/', import.meta.url)).sort()) {
+  if (f.endsWith('.mjs') && !f.startsWith('_')) pages.push(...(await import(`./pages/${f}`)).default);
+}
+
+const GROUPS = ['Money', 'Exams & forms', 'Business & freelancing', 'Safety'];
+const cards = pages.filter((p) => p.card);
+pages.unshift({
+  path: 'index.html', depth: 0,
+  title: 'KaamTools — free tools for money, exam forms and small businesses in India',
+  description: 'Free calculators and generators for home loans, tax, rent receipts, exam photo resizing, MSME payments and more. Private, no sign-up.',
+  body: `<h1>Small tools that get paperwork done</h1>
+<p class="lead">Free, no sign-up, and everything stays on your device.</p>
+` + GROUPS.map((g) => {
+    const list = cards.filter((p) => p.card[0] === g);
+    return list.length ? `<h2>${esc(g)}</h2><div class="grid tools">${list.map((p) => `<a class="card" href="./${p.path.replace(/index\.html$/, '')}"><h2>${esc(p.card[1])}</h2><p class="mute">${esc(p.card[2])}</p></a>`).join('')}</div>` : '';
+  }).join('\n'),
+});
+if (cards.some((p) => !GROUPS.includes(p.card[0]))) throw new Error('unknown card group');
 
 for (const p of pages) {
   const file = DOCS + p.path;

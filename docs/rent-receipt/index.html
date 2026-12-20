@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent Receipt Generator &amp; HRA Calculator 2026-27 — free PDF</title>
+<meta name="description" content="Make monthly or quarterly rent receipts for HRA proof and calculate your HRA exemption, including the eight 50% cities.">
+<link rel="canonical" href="https://yashuranparia.github.io/kaamtools/rent-receipt/">
+<meta property="og:title" content="Rent Receipt Generator &amp; HRA Calculator 2026-27 — free PDF">
+<meta property="og:description" content="Make monthly or quarterly rent receipts for HRA proof and calculate your HRA exemption, including the eight 50% cities.">
+<meta property="og:url" content="https://yashuranparia.github.io/kaamtools/rent-receipt/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b52'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which cities get the 50% limit?","acceptedAnswer":{"@type":"Answer","text":"For tax year 2026-27, tax publications report Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Other places get 40%."}},{"@type":"Question","name":"Can I claim HRA in the new tax regime?","acceptedAnswer":{"@type":"Answer","text":"No. The HRA exemption applies only if you choose the old regime."}},{"@type":"Question","name":"Do I need a revenue stamp?","acceptedAnswer":{"@type":"Answer","text":"It is customary on receipts for cash payments above ₹5,000. Payments by bank or UPI leave their own record."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../">KaamTools</a><a href="../">All tools</a><a href="../about.html">About</a></header>
+<main>
+<h1 class="noprint">Rent receipt generator &amp; HRA calculator</h1>
+<p class="lead noprint">Make receipts only for rent you actually pay, and have your landlord sign them. A false claim can bring a tax penalty.</p>
+<form id="receiptForm" class="card noprint" onsubmit="return false"><h2>Receipts</h2><div class="grid">
+<label>Tenant (you)<input id="tenant" ></label>
+<label>Landlord<input id="landlord" ></label>
+<label>Landlord PAN<input id="landlordPan" maxlength="10"></label>
+<label>Rented property address<textarea id="address" rows="2"></textarea></label>
+<label>Monthly rent (₹)<input id="rent" type="number" min="0" step="any" inputmode="decimal" ></label>
+<label>Paid by<select id="mode"><option>Bank transfer</option><option>UPI</option><option>Cheque</option><option>Cash</option></select></label>
+<label>From month<input id="from" type="month"></label>
+<label>To month<input id="to" type="month"></label>
+<label>One receipt per<select id="every"><option value="1">month</option><option value="3">quarter (3 months)</option></select></label>
+</div></form>
+<p class="note noprint" id="warnings" hidden></p>
+<div class="row noprint"><button type="button" id="print" disabled>Print / save as PDF</button></div>
+<div id="receipts"></div>
+<form id="hraForm" class="card noprint" onsubmit="return false"><h2>How much HRA is exempt? (old regime)</h2><div class="grid">
+<label>Basic + DA for the year (₹)<input id="salary" type="number" min="0" step="any" inputmode="decimal" ></label>
+<label>HRA received for the year (₹)<input id="hra" type="number" min="0" step="any" inputmode="decimal" ></label>
+<label>Rent paid for the year (₹)<input id="rentYear" type="number" min="0" step="any" inputmode="decimal" ></label>
+<label>City<select id="metro"><option value="no">Other city (40%)</option><option value="yes">Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad (50%)</option></select></label>
+</div><div id="hraResult" hidden><p class="big" id="exempt"></p><p class="mute" id="limits"></p></div>
+<p class="note">City list and PAN threshold come from tax publications (checked 21 Dec 2026), not from the rule text. Confirm with your employer’s proof-submission instructions.</p></form>
+<style>.receipt{margin:12px 0;break-inside:avoid}.sign{text-align:right;margin-top:24px}.stamp{display:inline-block;border:1px dashed #888;padding:14px 8px;font-size:.75rem;margin-bottom:6px}@media print{.receipt{border:1px solid #999;padding:14px;margin:0 0 12px}}</style>
+<div id="support" data-tool="rent-receipt"></div>
+<section class="card noprint"><h2>Questions</h2><h3>Which cities get the 50% limit?</h3><p>For tax year 2026-27, tax publications report Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Other places get 40%.</p><h3>Can I claim HRA in the new tax regime?</h3><p>No. The HRA exemption applies only if you choose the old regime.</p><h3>Do I need a revenue stamp?</h3><p>It is customary on receipts for cash payments above ₹5,000. Payments by bank or UPI leave their own record.</p></section>
+</main>
+<footer>Free tools that run in your browser. Nothing you type or upload is sent to a server. Not legal, tax or financial advice. <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

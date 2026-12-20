@@ -1,7 +1,7 @@
 // Browser smoke test using the installed Edge/Chrome over the DevTools protocol (no packages).
 // Usage: node tests/e2e.mjs [baseUrl] [screenshotDir]   (no baseUrl: serves ./docs locally)
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -97,9 +97,13 @@ try {
   await send('DOM.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 
-  for (const p of ['/', '/photo-resizer/', '/photo-resizer/ibps.html', '/photo-resizer/signature-20kb.html', '/msme-interest/', '/export-invoice/', '/payout-calculator/', '/privacy.html']) {
+  const sitemap = await readFile(join(docs, 'sitemap.xml'), 'utf8');
+  const paths = [...sitemap.matchAll(/<loc>[^<]*?\/kaamtools(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(paths.length > 8, 'sitemap paths');
+  for (const p of paths) {
     await open(p);
     await noOverflow(p);
+    assert.equal(await js('document.querySelectorAll("h1").length'), 1, `one h1 on ${p}`);
   }
 
   // Resizer: every preset must produce a file of the right pixels and size.
@@ -178,12 +182,37 @@ try {
   await noOverflow('payout filled');
   await shot('payout');
 
+  // Per-tool checks.
+  const upload = async (sel, files) => {
+    const { root } = await send('DOM.getDocument');
+    const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: sel });
+    await send('DOM.setFileInputFiles', { nodeId, files });
+  };
+  const makePng = async (name, w, h) => {
+    const b64 = await js(`(() => { const c = document.createElement('canvas'); c.width = ${w}; c.height = ${h}; const x = c.getContext('2d'); for (let i = 0; i < 3000; i++) { x.fillStyle = 'hsl(' + (i * 47 % 360) + ',60%,' + (20 + i % 60) + '%)'; x.fillRect(i * 131 % ${w}, i * 71 % ${h}, 30, 20); } return c.toDataURL().split(',')[1]; })()`);
+    const file = join(profile, name);
+    await writeFile(file, Buffer.from(b64, 'base64'));
+    return file;
+  };
+  const helpers = { open, set, click, js, until, shot, noOverflow, upload, makePng, send, assert, shots };
+  const checksDir = fileURLToPath(new URL('./checks/', import.meta.url));
+  for (const name of (await readdir(checksDir)).sort()) {
+    const { default: check } = await import(`./checks/${name}`);
+    try {
+      await check(helpers);
+      await noOverflow(name);
+    } catch (err) {
+      err.message = `${name}: ${err.message}`;
+      throw err;
+    }
+  }
+
   await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 800, deviceScaleFactor: 1, mobile: false });
   await open('/');
   await shot('home-desktop');
 
   assert.deepEqual(errors, [], 'console errors');
-  console.log(`E2E passed against ${base} (${presets.length} presets)`);
+  console.log(`E2E passed against ${base} (${paths.length} pages, ${presets.length} presets)`);
 } finally {
   ws?.close();
   const exited = new Promise((r) => proc.once('exit', r));

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG to PDF under 500 KB / 200 KB — free, private, no upload</title>
+<meta name="description" content="Combine photos of certificates or documents into one PDF below the size limit a portal asks for. Runs in your browser.">
+<link rel="canonical" href="https://yashuranparia.github.io/kaamtools/image-to-pdf/">
+<meta property="og:title" content="JPG to PDF under 500 KB / 200 KB — free, private, no upload">
+<meta property="og:description" content="Combine photos of certificates or documents into one PDF below the size limit a portal asks for. Runs in your browser.">
+<meta property="og:url" content="https://yashuranparia.github.io/kaamtools/image-to-pdf/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b52'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my documents uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is built inside your browser, so certificates and ID scans never leave your device."}},{"@type":"Question","name":"How does it meet the size limit?","acceptedAnswer":{"@type":"Answer","text":"It lowers JPEG quality and then resolution step by step until the file fits. Open the PDF and check the text is readable before you submit it."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../">KaamTools</a><a href="../">All tools</a><a href="../about.html">About</a></header>
+<main>
+<h1>Images to PDF, under a size limit</h1>
+<p class="lead">Turn photos of certificates and documents into one PDF small enough to upload.</p>
+<section class="card">
+<label>Choose images (in page order)<input id="files" type="file" accept="image/*" multiple></label>
+<ol id="list"></ol>
+<div class="grid">
+<label>Page size<select id="pageSize"><option value="a4">A4</option><option value="fit">Same shape as the image</option></select></label>
+<label>Maximum size in KB (blank = best quality)<input id="maxKB" type="number" min="0" step="any" inputmode="decimal" value="500"></label>
+</div>
+<div class="row"><button type="button" id="make" disabled>Create PDF</button></div>
+<p class="error" id="error" role="alert"></p>
+<div id="result" hidden><p id="info"></p><a class="btn" id="download" download="document.pdf">Download PDF</a></div>
+</section>
+<div id="support" data-tool="image-to-pdf"></div>
+<section class="card noprint"><h2>Questions</h2><h3>Are my documents uploaded?</h3><p>No. The PDF is built inside your browser, so certificates and ID scans never leave your device.</p><h3>How does it meet the size limit?</h3><p>It lowers JPEG quality and then resolution step by step until the file fits. Open the PDF and check the text is readable before you submit it.</p></section>
+</main>
+<footer>Free tools that run in your browser. Nothing you type or upload is sent to a server. Not legal, tax or financial advice. <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

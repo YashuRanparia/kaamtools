@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Loan Rate Hike Calculator — new EMI, tenure and prepayment savings</title>
+<meta name="description" content="See how a repo rate hike changes your home loan EMI or tenure, and how much interest a prepayment saves.">
+<link rel="canonical" href="https://yashuranparia.github.io/kaamtools/home-loan/">
+<meta property="og:title" content="Home Loan Rate Hike Calculator — new EMI, tenure and prepayment savings">
+<meta property="og:description" content="See how a repo rate hike changes your home loan EMI or tenure, and how much interest a prepayment saves.">
+<meta property="og:url" content="https://yashuranparia.github.io/kaamtools/home-loan/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b52'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does my EMI change as soon as the repo rate changes?","acceptedAnswer":{"@type":"Answer","text":"Floating-rate loans linked to an external benchmark reset on the dates in your loan agreement, which is at least once every three months. Check your lender’s reset date and revised rate."}},{"@type":"Question","name":"Is it better to raise the EMI or extend the tenure?","acceptedAnswer":{"@type":"Answer","text":"Keeping the old EMI feels easier but usually costs much more interest, because the loan runs longer. The table shows both."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../">KaamTools</a><a href="../">All tools</a><a href="../about.html">About</a></header>
+<main>
+<h1>Home loan rate-hike calculator</h1>
+<p class="lead">The RBI raised the repo rate from 5.25% to 6.00% in two steps (October and December 2026). See what a higher rate does to your loan.</p>
+<section class="card"><div class="grid">
+<label>Outstanding loan (₹)<input id="balance" type="number" min="0" step="any" inputmode="decimal" value="4000000"></label>
+<label>Years left<input id="years" type="number" min="0" step="any" inputmode="decimal" value="18"></label>
+<label>Old interest rate (% a year)<input id="oldRate" type="number" min="0" step="any" inputmode="decimal" value="7.75"></label>
+<label>New interest rate (% a year)<input id="newRate" type="number" min="0" step="any" inputmode="decimal" value="8.5"></label>
+</div></section>
+<section class="card"><h2>Prepayment (optional)</h2><div class="grid">
+<label>Extra every month (₹)<input id="extra" type="number" min="0" step="any" inputmode="decimal" ></label>
+<label>One-time prepayment now (₹)<input id="lump" type="number" min="0" step="any" inputmode="decimal" ></label>
+</div></section>
+<div id="result" hidden>
+<section class="card"><div class="big" id="headline"></div>
+<div class="scroll"><table><tbody id="compare"></tbody></table></div>
+<p class="note" id="never" hidden>Your old EMI would not even cover the interest at the new rate, so keeping it is not possible.</p>
+<p id="saving"></p></section>
+<section class="card"><h2>Year by year (keeping tenure, with your prepayments)</h2>
+<div class="scroll"><table><thead><tr><th>Year</th><th class="num">Principal</th><th class="num">Interest</th><th class="num">Balance</th></tr></thead><tbody id="yearly"></tbody></table></div></section>
+</div>
+<p class="mute">Assumes monthly reducing balance. Your lender may round or date things differently. The rates in the boxes are examples: enter your own.</p>
+<div id="support" data-tool="home-loan"></div>
+<section class="card noprint"><h2>Questions</h2><h3>Does my EMI change as soon as the repo rate changes?</h3><p>Floating-rate loans linked to an external benchmark reset on the dates in your loan agreement, which is at least once every three months. Check your lender’s reset date and revised rate.</p><h3>Is it better to raise the EMI or extend the tenure?</h3><p>Keeping the old EMI feels easier but usually costs much more interest, because the loan runs longer. The table shows both.</p></section>
+</main>
+<footer>Free tools that run in your browser. Nothing you type or upload is sent to a server. Not legal, tax or financial advice. <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

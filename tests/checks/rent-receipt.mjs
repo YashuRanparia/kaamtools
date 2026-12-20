@@ -1,0 +1,25 @@
+export default async ({ open, set, js, shot, send, assert }) => {
+  await open('/rent-receipt/');
+  await set('#tenant', 'Asha');
+  await set('#landlord', 'Ravi');
+  await set('#rent', '25000');
+  await set('#mode', 'Cash');
+  assert.equal(await js('document.querySelectorAll(".receipt").length'), 12);
+  const text = await js('document.querySelector(".receipt").innerText');
+  assert.match(text, /₹25,000 \(Rupees Twenty-Five Thousand only\)/);
+  assert.match(text, /Revenue stamp/);
+  assert.doesNotMatch(text, /null|undefined|NaN/);
+  assert.match(await js('document.querySelector("#warnings").textContent'), /PAN/);
+  await set('#every', '3');
+  assert.equal(await js('document.querySelectorAll(".receipt").length'), 4);
+  await set('#salary', '600000');
+  await set('#hra', '240000');
+  await set('#rentYear', '300000');
+  assert.match(await js('document.querySelector("#exempt").textContent'), /₹2,40,000 exempt/);
+  await shot('rent-receipt');
+  await send('Emulation.setEmulatedMedia', { media: 'print' });
+  const printed = await js('document.body.innerText');
+  assert.match(printed, /RENT RECEIPT/);
+  assert.doesNotMatch(printed, /How much HRA|Questions|Tenant \(you\)/);
+  await send('Emulation.setEmulatedMedia', { media: '' });
+};
