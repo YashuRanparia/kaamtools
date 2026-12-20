@@ -7,7 +7,7 @@ export const SITE = process.env.SITE_URL || 'https://yashuranparia.github.io/kaa
 const DOCS = fileURLToPath(new URL('./docs/', import.meta.url));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-function page({ path, title, description, body, script, depth, preset, tool, faq }) {
+function page({ path, title, description, body, script, depth, preset, tool, faq, scripts = [] }) {
   const up = depth ? '../' : './';
   const canonical = `${SITE}/${path.replace(/index\.html$/, '')}`;
   const ld = faq ? `<script type="application/ld+json">${JSON.stringify({
@@ -40,7 +40,7 @@ ${faqHtml}
 </main>
 <footer>Free tools that run in your browser. Nothing you type or upload is sent to a server. Not legal, tax or financial advice. <a href="${up}privacy.html">Privacy</a></footer>
 </div>
-<script type="module" src="${script || `${up}assets/common.js`}"></script>
+${scripts.map((x) => `<script src="${x}"></script>\n`).join('')}<script type="module" src="${script || `${up}assets/common.js`}"></script>
 </body>
 </html>
 `;

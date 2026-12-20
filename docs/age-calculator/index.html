@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Calculator for Exams — age as on cut-off date, with relaxation</title>
+<meta name="description" content="Find your exact age on an exam’s cut-off date and check it against the age limits and category relaxation in the notice.">
+<link rel="canonical" href="https://yashuranparia.github.io/kaamtools/age-calculator/">
+<meta property="og:title" content="Age Calculator for Exams — age as on cut-off date, with relaxation">
+<meta property="og:description" content="Find your exact age on an exam’s cut-off date and check it against the age limits and category relaxation in the notice.">
+<meta property="og:url" content="https://yashuranparia.github.io/kaamtools/age-calculator/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b52'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which date should I use?","acceptedAnswer":{"@type":"Answer","text":"The “age as on” or “crucial date” printed in the recruitment notice, not today’s date."}},{"@type":"Question","name":"How much relaxation do I get?","acceptedAnswer":{"@type":"Answer","text":"It depends on the exam and your category. Enter the number of years stated in your notice."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../">KaamTools</a><a href="../">All tools</a><a href="../about.html">About</a></header>
+<main>
+<h1>Age calculator for exam eligibility</h1>
+<p class="lead">Your exact age on the date the notice uses.</p>
+<section class="card"><div class="grid">
+<label>Date of birth<input id="dob" type="date"></label>
+<label>Age as on<input id="on" type="date"></label>
+<label>Minimum age (optional)<input id="min" type="number" min="0" step="any" inputmode="decimal" ></label>
+<label>Maximum age (optional)<input id="max" type="number" min="0" step="any" inputmode="decimal" ></label>
+<label>Relaxation in years (optional)<input id="relax" type="number" min="0" step="any" inputmode="decimal" ></label>
+</div></section>
+<div id="result" hidden><section class="card"><div class="big" id="age"></div><p><strong id="verdict"></strong></p><p class="mute" id="window"></p></section></div>
+<p class="note">Notices differ by a day in how they treat birthdays on the boundary. If your date of birth is at either end of the window, rely on the dates printed in the notice.</p>
+<div id="support" data-tool="age-calculator"></div>
+<section class="card noprint"><h2>Questions</h2><h3>Which date should I use?</h3><p>The “age as on” or “crucial date” printed in the recruitment notice, not today’s date.</p><h3>How much relaxation do I get?</h3><p>It depends on the exam and your category. Enter the number of years stated in your notice.</p></section>
+</main>
+<footer>Free tools that run in your browser. Nothing you type or upload is sent to a server. Not legal, tax or financial advice. <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
